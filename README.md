@@ -14,7 +14,8 @@ Staff scheduling for iOS — replaces manual spreadsheets with real-time shift m
 ```
 Shiftly/
 ├── docs/
-│   └── architecture.md          # Design decisions and rationale
+│   ├── architecture.md          # Design decisions and rationale
+│   └── implementation.md        # Code-level implementation guide
 ├── supabase/
 │   ├── migrations/              # SQL migration files (sequentially numbered)
 │   │   ├── 000001_create_organizations.sql
@@ -79,14 +80,12 @@ supabase db push
 
 ### 2. Xcode Project
 
-1. Open Xcode and create a new iOS App project named "Shiftly".
+1. Open Xcode and create a new iOS App project named "ShiftlyApp".
 2. Select SwiftUI lifecycle and choose your team.
 3. Copy all files from the `Shiftly/` directory into the Xcode project.
 4. Add the [supabase-swift](https://github.com/supabase/supabase-swift) dependency via Swift Package Manager:
    - `https://github.com/supabase/supabase-swift` (branch: main)
-5. Add the Info.plist entries or build settings:
-   - `SUPABASE_URL` — your Supabase project URL
-   - `SUPABASE_ANON_KEY` — your Supabase anon/public key
+5. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as environment variables via Product → Scheme → Edit Scheme → Arguments.
 6. Enable Push Notifications capability in your target.
 7. Build and run on a physical device (push notifications require a real device).
 
